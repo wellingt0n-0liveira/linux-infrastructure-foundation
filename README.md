@@ -51,3 +51,10 @@ A licença será escolhida pelo titular antes da publicação. Nenhuma autoriza�
 de publicação é implícita.
 
 AI-assisted. Human-validated. Evidence-driven.
+
+## Validação prática
+
+O baseline Ansible foi executado com sucesso em uma VM real.
+
+A segunda execução apresentou zero alterações, demonstrando
+idempotência. Consulte os [resultados da validação](docs/validation.md).

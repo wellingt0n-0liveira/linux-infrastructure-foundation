@@ -45,3 +45,10 @@ See the [project plan](docs/project-plan.md), [architecture](docs/architecture.m
 The owner must choose a license and authorize publication separately.
 
 AI-assisted. Human-validated. Evidence-driven.
+
+## Practical validation
+
+The Ansible baseline was successfully applied to a real VM.
+
+The second application produced zero changes, demonstrating
+idempotence. See the [validation results](docs/validation.md).
