@@ -1,0 +1,26 @@
+# Local data and secrets
+*.local.yml
+*.local.yaml
+*.local.json
+config/local/
+ansible/inventory/local/
+evidence/local/
+evidence/raw/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+*.retry
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+node_modules/
+*.iso
+*.qcow2
+*.log
+.DS_Store

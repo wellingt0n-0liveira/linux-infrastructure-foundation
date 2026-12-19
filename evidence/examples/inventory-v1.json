@@ -1,0 +1,8 @@
+{
+  "schema_version": "1",
+  "logical_id": "p01-lab-example",
+  "os_family": "ubuntu",
+  "os_version": "24.04",
+  "baseline_version": "0.1.0-dev",
+  "acceptance_status": "pending"
+}

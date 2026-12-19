@@ -1,0 +1,15 @@
+# Exemplo declarativo; nenhum executor consome este arquivo ainda.
+profile: ubuntu-2404
+vm:
+  vcpu: 2
+  memory_mib: 2048
+  disk_gib: 16
+  onboot: false
+  vmid: null
+  hostname: null
+storage: null
+media: null
+network:
+  bridge: null
+  external_access: false
+host_reserve_mib: 2048

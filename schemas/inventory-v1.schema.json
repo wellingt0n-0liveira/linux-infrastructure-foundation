@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LIEL sanitized inventory v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "logical_id",
+    "os_family",
+    "os_version",
+    "baseline_version",
+    "acceptance_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1"
+    },
+    "logical_id": {
+      "type": "string",
+      "pattern": "^p01-lab-[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 48
+    },
+    "os_family": {
+      "const": "ubuntu"
+    },
+    "os_version": {
+      "const": "24.04"
+    },
+    "baseline_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-dev)?$",
+      "maxLength": 32
+    },
+    "acceptance_status": {
+      "enum": [
+        "pending",
+        "accepted",
+        "rejected"
+      ]
+    }
+  }
+}
