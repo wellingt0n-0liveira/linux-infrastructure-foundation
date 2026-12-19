@@ -1,0 +1,55 @@
+---
+- name: Apply the minimal Linux Foundation baseline
+  hosts: liel_target
+  gather_facts: false
+  become: false
+  any_errors_fatal: true
+  pre_tasks:
+    - name: Require an approved single non-local target
+      ansible.builtin.assert:
+        that:
+          - liel_apply | default(false) | bool
+          - groups['liel_target'] | length == 1
+          - ansible_connection | default('ssh') == 'ssh'
+          - liel_expected_hostname is defined
+          - liel_expected_machine_id is defined
+          - liel_expected_machine_id | default('') | length == 32
+
+    - name: Read guest facts
+      ansible.builtin.setup:
+
+    - name: Confirm guest identity and non-root SSH access
+      ansible.builtin.assert:
+        that:
+          - ansible_facts['distribution'] == 'Ubuntu'
+          - ansible_facts['distribution_version'] == '24.04'
+          - ansible_facts['hostname'] == liel_expected_hostname
+          - ansible_facts['hostname'] is match('^liel-p01-[a-z0-9-]+$')
+          - ansible_facts['machine_id'] == liel_expected_machine_id
+          - ansible_facts['user_uid'] | int > 0
+  tasks:
+    - name: Verify SSH service
+      ansible.builtin.command: systemctl is-active ssh.service
+      changed_when: false
+      check_mode: false
+
+    - name: Create baseline configuration directory
+      become: true
+      ansible.builtin.file:
+        path: /etc/liel
+        state: directory
+        owner: root
+        group: root
+        mode: '0755'
+
+    - name: Record baseline profile
+      become: true
+      ansible.builtin.copy:
+        dest: /etc/liel/foundation.conf
+        content: |
+          PROJECT=LIEL-P01
+          PROFILE=ubuntu-2404
+          BASELINE_VERSION=0.1.0-dev
+        owner: root
+        group: root
+        mode: '0644'

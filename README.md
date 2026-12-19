@@ -6,7 +6,8 @@ Projeto P01 do Linux Infrastructure Engineering Lab (LIEL).
 
 Automação de uma VM Ubuntu Server 24.04 LTS dedicada, com baseline reproduzível,
 controle de mudanças, testes e evidências. Nesta revisão (0.1.0-dev), apenas o
-scaffold e o contrato de inventário estão implementados. Não há provisionamento.
+scaffold, o contrato de inventário e o planejador offline estão implementados.
+Não há provisionamento.
 
 ## Uso local
 
@@ -22,6 +23,20 @@ Para executar também Markdownlint, quando instalado:
 ```bash
 bash scripts/check.sh --require-shellcheck --require-markdownlint
 ```
+
+## Simular um plano
+
+```bash
+python3 provisioning/proxmox/plan.py \
+  --config config/plan.example.json \
+  --inventory tests/fixtures/proxmox-inventory.json
+```
+
+Dados sintéticos; nenhuma VM é criada.
+
+O [preview Proxmox](provisioning/proxmox/README.md) mostra os argumentos de
+criação sem executá-los. O [baseline Ansible](ansible/README.md) é uma
+proposta ainda não testada em um convidado.
 
 ## Documentação
 

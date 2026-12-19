@@ -6,7 +6,7 @@ Project P01 of the Linux Infrastructure Engineering Lab (LIEL).
 
 The goal is a dedicated Ubuntu Server 24.04 LTS VM with a reproducible
 baseline, change control, tests and evidence. This revision (0.1.0-dev)
-contains only the scaffold and inventory contract. No provisioning
+contains the scaffold, inventory contract and offline planner. No provisioning
 functionality exists yet.
 
 ## Local checks
@@ -22,6 +22,20 @@ Markdownlint is an additional quality gate:
 ```bash
 bash scripts/check.sh --require-shellcheck --require-markdownlint
 ```
+
+## Simulate a plan
+
+```bash
+python3 provisioning/proxmox/plan.py \
+  --config config/plan.example.json \
+  --inventory tests/fixtures/proxmox-inventory.json
+```
+
+Synthetic data; no VM is created.
+
+The [Proxmox preview](provisioning/proxmox/README.md) renders creation
+arguments without executing them. The [Ansible baseline](ansible/README.md)
+is a draft not yet tested on a guest.
 
 See the [project plan](docs/project-plan.md), [architecture](docs/architecture.md),
 [security](docs/security.md), [acceptance](docs/acceptance.md),

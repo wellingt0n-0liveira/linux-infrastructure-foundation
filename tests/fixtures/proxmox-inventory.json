@@ -1,0 +1,18 @@
+{
+  "online_cpus": 4,
+  "available_memory_mib": 6144,
+  "available_storage_mib": 51200,
+  "occupied_vmids": [
+    100,
+    101,
+    102,
+    103
+  ],
+  "occupied_names": [
+    "example-existing"
+  ],
+  "protected_vmids": [
+    104,
+    105
+  ]
+}

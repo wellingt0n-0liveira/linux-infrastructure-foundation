@@ -1,0 +1,8 @@
+{
+  "hostname": "liel-p01-demo",
+  "vcpu": 2,
+  "memory_mib": 2048,
+  "disk_gib": 16,
+  "host_reserve_mib": 2048,
+  "vm_overhead_mib": 256
+}

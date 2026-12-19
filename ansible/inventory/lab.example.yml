@@ -1,0 +1,6 @@
+---
+# Empty by design. Copy into inventory/local only after explicit approval.
+all:
+  children:
+    liel_target:
+      hosts: {}
