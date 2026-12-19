@@ -17,3 +17,10 @@ jobs:
           persist-credentials: false
       - name: Offline checks
         run: bash scripts/check.sh --require-shellcheck
+      - name: Markdown validation
+        shell: bash
+        run: |
+          git ls-files -z -- '*.md' |
+            xargs -0 -r npm exec --yes \
+              --package=markdownlint-cli2@0.25.0 \
+              -- markdownlint-cli2

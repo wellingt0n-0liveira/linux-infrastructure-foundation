@@ -1,14 +1,17 @@
 # Changelog
 
-## Unreleased
+## 0.1.0 - 2026-12-19
 
-- Add non-executable VM creation preview and draft minimal Ansible baseline.
-
-- Add offline resource planning and candidate VMID selection.
-- Add synthetic inventory and focused negative tests.
+- Provision and validate an Ubuntu 24.04 LTS virtual machine.
+- Add offline resource planning and VM creation preview.
+- Configure networking and SSH public-key authentication.
+- Implement and validate the minimal Ansible baseline.
+- Demonstrate Ansible check mode and idempotency.
+- Document architecture, recovery, security and validation.
+- Add the MIT license.
 
 ## 0.1.0-dev
 
-- P01.0 planning and P01.1 discovery approved by the operator.
-- P01.2 scaffold prepared with offline checks, inventory contract and fixtures.
-- Provisioning, configuration, integration and publication remain pending.
+- Approve project planning and infrastructure discovery.
+- Create the initial project scaffold.
+- Add inventory contracts, synthetic fixtures and offline tests.
