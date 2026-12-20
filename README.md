@@ -47,10 +47,10 @@ proposta ainda não testada em um convidado.
 - [Recuperação](docs/recovery.md)
 - [Evidências](evidence/README.md)
 
-A licença será escolhida pelo titular antes da publicação. Nenhuma autorização
-de publicação é implícita.
+Licença
 
-AI-assisted. Human-validated. Evidence-driven.
+Distribuído sob a licença MIT. Consulte o arquivo LICENSE para mais detalhes.
+Human-validated. Evidence-driven.
 
 ## Validação prática
 
